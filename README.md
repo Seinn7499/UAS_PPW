@@ -1,58 +1,201 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Arsip Dokumen Program Studi
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web untuk mengelola arsip dokumen program studi berdasarkan nomor, judul, dan kategori. Aplikasi ini dibangun menggunakan Laravel dengan konsep MVC dan basis data MySQL.
 
-## About Laravel
+Proyek ini merupakan implementasi tugas UAS Praktikum Pemrograman Web (Paket C).
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fitur Aplikasi
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### 1. Autentikasi Pengguna
+- Login dan logout.
+- Pengelolaan sesi pengguna.
+- Pembagian hak akses berdasarkan role.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 2. Admin
+- Melihat daftar dokumen.
+- Menambahkan dokumen.
+- Mengubah dokumen.
+- Menghapus dokumen.
+- Melakukan pencarian dan filter kategori.
 
-## Learning Laravel
+### 3. Pembaca
+- Melihat daftar dokumen.
+- Mencari dokumen berdasarkan judul.
+- Memfilter dokumen berdasarkan kategori.
+- Tidak memiliki akses untuk menambah, mengubah, atau menghapus dokumen.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### 4. Pengelolaan Data
+- Data kategori dan dokumen memiliki relasi one-to-many.
+- Nomor dokumen wajib diisi dan harus unik.
+- Judul dokumen wajib diisi.
+- Kategori harus tersedia di dalam basis data.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Teknologi yang Digunakan
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+| Teknologi | Keterangan |
+|---|---|
+| PHP | 8.4.12 |
+| Laravel | 13.50.0 |
+| MySQL | 8.4.3 |
+| Composer | Dependency management |
+| Blade | Template engine |
+| Laragon | Lingkungan pengembangan |
+| Visual Studio Code | Code editor |
 
-## Agentic Development
+## Struktur Folder
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```text
+arsip_dokumen_prodi/
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   │   ├── AuthController.php
+│   │   │   └── DokumenController.php
+│   │   └── Middleware/
+│   │       └── RoleMiddleware.php
+│   └── Models/
+│       ├── Dokumen.php
+│       ├── Kategori.php
+│       └── User.php
+├── database/
+│   ├── migrations/
+│   └── seeders/
+├── resources/
+│   └── views/
+│       ├── auth/
+│       └── dokumen/
+├── routes/
+│   └── web.php
+├── tests/
+│   └── Feature/
+└── README.md
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## Persyaratan
 
-## Contributing
+Sebelum menjalankan aplikasi, pastikan perangkat sudah memiliki:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- PHP 8.4 atau lebih baru.
+- Composer.
+- MySQL.
+- Laragon atau lingkungan pengembangan PHP lainnya.
 
-## Code of Conduct
+## Instalasi dan Konfigurasi
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 1. Clone Repository
 
-## Security Vulnerabilities
+```bash
+git clone https://github.com/Seinn7499/UAS_PPW.git
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Masuk ke direktori proyek:
 
-## License
+```bash
+cd UAS_PPW
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### 2. Install Dependency
+
+```bash
+composer install
+```
+
+### 3. Konfigurasi Environment
+
+Salin file `.env.example` menjadi `.env`:
+
+```bash
+cp .env.example .env
+```
+
+Pada Windows, file tersebut juga dapat disalin secara manual.
+
+Buat database MySQL dengan nama:
+
+```sql
+CREATE DATABASE arsip_dokumen_prodi;
+```
+
+Sesuaikan konfigurasi database di file `.env`:
+
+```env
+APP_NAME="Arsip Dokumen Prodi"
+APP_URL=http://localhost:8000
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=arsip_dokumen_prodi
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Sesuaikan username dan password dengan konfigurasi MySQL masing-masing.
+
+### 4. Generate Application Key
+
+```bash
+php artisan key:generate
+```
+
+### 5. Migrasi dan Seeder
+
+Jalankan migrasi tabel dan pengisian data awal:
+
+```bash
+php artisan migrate --seed
+```
+
+### 6. Jalankan Aplikasi
+
+```bash
+php artisan serve --port=8000
+```
+
+Buka aplikasi melalui browser:
+
+http://localhost:8000
+
+## Akun Pengujian
+
+Akun berikut tersedia setelah menjalankan seeder:
+
+| Peran | Email | Password |
+|---|---|---|
+| Admin | admin@arsip.test | password123 |
+| Pembaca | pembaca@arsip.test | password123 |
+
+**Catatan:** Akun tersebut hanya untuk pengujian lokal. Jangan gunakan password bawaan untuk lingkungan produksi.
+
+## Data Awal
+
+Seeder menyediakan dua kategori dan dua dokumen awal.
+
+| Nomor | Judul Dokumen | Kategori |
+|---|---|---|
+| DK001 | Panduan Praktikum | Akademik |
+| DK002 | SOP Laboratorium | Operasional |
+
+## Pengujian
+
+Untuk menjalankan pengujian otomatis Laravel:
+
+```bash
+php artisan test
+```
+
+Hasil pengujian terakhir:
+
+- 8 pengujian berhasil.
+- 21 assertions.
+- Tidak ada pengujian yang gagal.
+
+## Repository
+
+GitHub: https://github.com/Seinn7499/UAS_PPW
+
+---
+
+**Arsip Dokumen Program Studi**  
+Praktikum Pemrograman Web – UAS Paket C  
+Universitas Maritim Raja Ali Haji
